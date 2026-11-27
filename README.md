@@ -1,8 +1,9 @@
 # Dotfiles for Dev Containers
 
-The starter container uses Ubuntu 24.04 and includes Git, zsh, tmux, ripgrep,
-fd, fzf, and jq. The installer adds shared zsh and tmux settings to the
-container user’s home and preserves the existing lines in both startup files.
+The starter container uses Ubuntu 24.04 and includes Neovim, the Tree-sitter
+CLI, Git, zsh, tmux, ripgrep, fd, fzf, and jq. The installer adds the zsh and tmux settings
+and links the LazyVim configuration, including its plugin lockfile.
+It preserves existing startup entries and any existing Neovim configuration.
 
 ## Try it locally
 
@@ -27,5 +28,14 @@ container image supplies the binaries. For a new Ubuntu-based project, copy
 `.devcontainer/` and remove its `postCreateCommand` when using the VS Code
 dotfiles settings. For an existing project, add the packages you need to
 its existing build and retain its project setup commands and runtime versions.
+
+Open `nvim` to let LazyVim install its plugins. Language tooling depends on the
+runtimes available in each project. Run `:Lazy restore` to return installed
+plugins to the versions in `config/nvim/lazy-lock.json`.
+
+## Use WezTerm on the host
+
+Run `./install.sh --wezterm` to link the WezTerm configuration on your host.
+The installer keeps any existing configuration at the destination.
 
 See the [VS Code Dev Containers documentation](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories).
