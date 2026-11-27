@@ -7,9 +7,9 @@ It preserves existing startup entries and any existing Neovim configuration.
 
 ## Run the dev container on a fresh computer
 
-1. Install Git, VS Code, and Docker Desktop. On Linux, you can also use Docker
-   Engine with access from your user account. Start Docker and run `docker info`
-   in a host terminal to confirm it is reachable.
+1. Install Git and VS Code. For Docker, use Docker Desktop on macOS or Windows,
+   Colima on macOS, or Docker Engine on Linux. Start your chosen runtime and run
+   `docker info` in a host terminal to confirm your user account can reach it.
 2. Install the Microsoft **Dev Containers** extension in VS Code
    (`ms-vscode-remote.remote-containers`).
 3. Clone this repository from a host terminal. If prompted, authenticate with a
@@ -37,6 +37,23 @@ After pulling changes to `.devcontainer/`, run **Dev Containers: Rebuild Contain
 from the Command Palette to pick up the updated tools.
 
 See the [VS Code Dev Containers tutorial](https://code.visualstudio.com/docs/devcontainers/tutorial).
+
+### Use Colima on macOS
+
+Colima is a command-line option for running Docker on macOS. It uses Lima to
+start a Linux VM that runs Docker Engine. With Homebrew installed, run these
+commands in your Mac terminal.
+
+```sh
+brew install colima docker
+colima start
+docker info
+```
+
+Once `docker info` succeeds, continue with the same Dev Containers setup above.
+The same `.devcontainer/` and dotfiles work with Colima, Docker Desktop, and
+Docker Engine on Linux. Run `colima start` whenever the VM is stopped and you
+want to use your dev containers again. See the [Colima documentation](https://github.com/abiosoft/colima#readme).
 
 ## How development works
 
