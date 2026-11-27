@@ -5,7 +5,8 @@ ARG TREE_SITTER_VERSION=v0.26.8
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        build-essential fd-find fzf jq ripgrep tmux unzip zsh \
+        bat build-essential fd-find fzf jq ripgrep tmux unzip zsh \
+    && ln -s /usr/bin/batcat /usr/local/bin/bat \
     && ln -s /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
 

@@ -1,14 +1,72 @@
 # Dotfiles for Dev Containers
 
 The starter container uses Ubuntu 24.04 and includes Neovim, the Tree-sitter
-CLI, Git, zsh, tmux, ripgrep, fd, fzf, and jq. The installer adds the zsh and tmux settings
-and links the LazyVim configuration, including its plugin lockfile.
+CLI, Git, zsh, tmux, ripgrep, fd, fzf, bat, and jq. The installer adds the zsh
+and tmux settings and links the LazyVim configuration, including its plugin lockfile.
 It preserves existing startup entries and any existing Neovim configuration.
 
-## Try it locally
+## Run the dev container on a fresh computer
 
-Open this repo in VS Code and run **Dev Containers: Reopen in Container**.
-The configuration builds the tools and runs `install.sh` as the `vscode` user.
+1. Install Git, VS Code, and Docker Desktop. On Linux, you can also use Docker
+   Engine with access from your user account. Start Docker and run `docker info`
+   in a host terminal to confirm it is reachable.
+2. Install the Microsoft **Dev Containers** extension in VS Code
+   (`ms-vscode-remote.remote-containers`).
+3. Clone this repository from a host terminal. If prompted, authenticate with a
+   GitHub account that has access to the repository.
+
+   ```sh
+   git clone https://github.com/IoannisLafiotis/dotfiles.git
+   cd dotfiles
+   ```
+
+4. Open the `dotfiles` folder in VS Code. Open the Command Palette with `F1`
+   and select **Dev Containers: Reopen in Container**. Wait for the first build
+   and for `install.sh` to finish as the `vscode` user.
+5. Open a new VS Code terminal. It starts in zsh inside the container. Run
+   these checks and then open Neovim to let LazyVim install its plugins.
+
+   ```sh
+   command -v zsh git tmux rg fd fzf tree-sitter nvim
+   bat --version
+   jq --version
+   nvim
+   ```
+
+After pulling changes to `.devcontainer/`, run **Dev Containers: Rebuild Container**
+from the Command Palette to pick up the updated tools.
+
+See the [VS Code Dev Containers tutorial](https://code.visualstudio.com/docs/devcontainers/tutorial).
+
+## How development works
+
+```mermaid
+flowchart LR
+    subgraph Host[Your computer]
+        Repo[Local Git checkout]
+        VSCode[VS Code with Dev Containers]
+        Docker[Docker]
+    end
+
+    subgraph Container[Ubuntu dev container]
+        Workspace[Mounted workspace]
+        Setup[install.sh sets up zsh, tmux, and LazyVim]
+        Tools[Development tools run as the vscode user]
+    end
+
+    VSCode -->|Reopen in Container| Docker
+    Docker -->|Builds the image and starts the container| Workspace
+    Repo <-->|Same files through a bind mount| Workspace
+    Workspace -->|Runs once when the container is created| Setup
+    Setup --> Tools
+    VSCode -->|Connects editor and terminal| Tools
+    Tools -->|Read and edit project files| Workspace
+```
+
+Edits made from the container are saved to the local checkout. The container
+provides the shell and development tools, so you can run commands from the
+VS Code terminal against those same files. The same workflow applies to other
+projects with their own dev container configuration.
 
 ## Use it in other containers
 
