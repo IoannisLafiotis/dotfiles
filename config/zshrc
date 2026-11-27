@@ -1,0 +1,7 @@
+autoload -Uz compinit
+if ! typeset -f compdef >/dev/null; then
+    compinit
+fi
+
+alias ll='ls -alh'
+alias gs='git status --short --branch'
