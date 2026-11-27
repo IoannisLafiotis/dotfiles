@@ -19,6 +19,7 @@ link_config() {
 
 case "${1:-}" in
     --wezterm)
+        link_config "$repo_dir/config/wezterm/background.jpg" "$app_config_dir/wezterm/background.jpg"
         link_config "$repo_dir/config/wezterm/wezterm.lua" "$app_config_dir/wezterm/wezterm.lua"
         exit
         ;;

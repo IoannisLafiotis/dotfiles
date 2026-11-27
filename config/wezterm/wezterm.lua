@@ -16,6 +16,7 @@ end
 
 -- Set colorscheme
 config.color_scheme = "Tokyo Night (Gogh)"
+config.window_background_image = wezterm.config_dir .. "/background.jpg"
 
 -- Font settings
 config.font_size = 12

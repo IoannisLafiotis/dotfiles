@@ -35,7 +35,15 @@ plugins to the versions in `config/nvim/lazy-lock.json`.
 
 ## Use WezTerm on the host
 
-Run `./install.sh --wezterm` to link the WezTerm configuration on your host.
-The installer keeps any existing configuration at the destination.
+On macOS or Linux, run `./install.sh --wezterm` to link the WezTerm
+configuration and background image. The installer keeps any existing files
+at the destination.
+
+On Windows, copy both files from `config/wezterm/` into
+`%USERPROFILE%\.config\wezterm\`. Keep `wezterm.lua` and `background.jpg`
+together because the configuration loads the image from its own folder.
+
+If you already have a WezTerm configuration, preview the repo's settings with
+`wezterm --config-file config/wezterm/wezterm.lua start` from the repo root.
 
 See the [VS Code Dev Containers documentation](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories).
