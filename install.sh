@@ -30,7 +30,6 @@ esac
 config_dir="$HOME/.config/dotfiles"
 mkdir -p -- "$config_dir"
 install -m 0644 "$repo_dir/config/zshrc" "$config_dir/zshrc"
-install -m 0644 "$repo_dir/config/tmux.conf" "$config_dir/tmux.conf"
 
 add_source_line() {
     local startup_file=$1 source_line=$2
@@ -41,5 +40,8 @@ add_source_line() {
 }
 
 add_source_line "${ZDOTDIR:-$HOME}/.zshrc" 'source "$HOME/.config/dotfiles/zshrc"'
-add_source_line "$HOME/.tmux.conf" 'source-file ~/.config/dotfiles/tmux.conf'
+if command -v tmux >/dev/null 2>&1; then
+    install -m 0644 "$repo_dir/config/tmux.conf" "$config_dir/tmux.conf"
+    add_source_line "$HOME/.tmux.conf" 'source-file ~/.config/dotfiles/tmux.conf'
+fi
 link_config "$repo_dir/config/nvim" "$app_config_dir/nvim"

@@ -1,11 +1,11 @@
-FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04
 
 ARG NVIM_VERSION=v0.12.5
 ARG TREE_SITTER_VERSION=v0.26.8
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        bat build-essential fd-find fzf jq ripgrep tmux unzip zsh \
+        bat build-essential fd-find fzf jq ripgrep unzip zsh \
     && ln -s /usr/bin/batcat /usr/local/bin/bat \
     && ln -s /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*

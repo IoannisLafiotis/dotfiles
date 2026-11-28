@@ -1,9 +1,31 @@
 # Dotfiles for Dev Containers
 
 The starter container uses Ubuntu 24.04 and includes Neovim, the Tree-sitter
-CLI, Git, zsh, tmux, ripgrep, fd, fzf, bat, and jq. The installer adds the zsh
-and tmux settings and links the LazyVim configuration, including its plugin lockfile.
+CLI, Git, zsh, ripgrep, fd, fzf, bat, and jq. The installer adds the zsh
+settings and links the LazyVim configuration, including its plugin lockfile.
+It also configures tmux when the binary is already installed, such as on the host.
 It preserves existing startup entries and any existing Neovim configuration.
+
+## Host shell and project containers
+
+Use host Tmux to manage project panes and host Neovim to edit macOS files.
+Keep each project's toolchain in its own `.devcontainer/`. The container in this
+repository is a test workspace for the shared dotfiles and can serve as a starter
+for new projects.
+
+The macOS Oh My Zsh setup uses `git`, `Zsh-autosuggestions`,
+`Zsh-syntax-highlighting`, `fast-syntax-highlighting`, and `zsh-autocomplete`.
+Install and enable those plugins in your host shell setup as needed. The Neovim
+plugin specs and lockfile live under `config/nvim/`.
+
+With the Dev Container CLI installed on the host, this optional Zsh function runs
+commands in the container for the current project root.
+
+```zsh
+dexec() {
+    devcontainer exec --workspace-folder "$PWD" "$@"
+}
+```
 
 ## Run the dev container on a fresh computer
 
@@ -27,7 +49,7 @@ It preserves existing startup entries and any existing Neovim configuration.
    these checks and then open Neovim to let LazyVim install its plugins.
 
    ```sh
-   command -v zsh git tmux rg fd fzf tree-sitter nvim
+   command -v zsh git rg fd fzf tree-sitter nvim
    bat --version
    jq --version
    nvim
@@ -55,6 +77,15 @@ The same `.devcontainer/` and dotfiles work with Colima, Docker Desktop, and
 Docker Engine on Linux. Run `colima start` whenever the VM is stopped and you
 want to use your dev containers again. See the [Colima documentation](https://github.com/abiosoft/colima#readme).
 
+From the workspace root, you can also start and enter the container with the
+Dev Container CLI. Run these commands in a host tmux pane to keep the session
+layout available when the container stops.
+
+```sh
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . nvim .
+```
+
 ## How development works
 
 ```mermaid
@@ -67,7 +98,7 @@ flowchart LR
 
     subgraph Container[Ubuntu dev container]
         Workspace[Mounted workspace]
-        Setup[install.sh sets up zsh, tmux, and LazyVim]
+        Setup[install.sh sets up zsh and LazyVim]
         Tools[Development tools run as the vscode user]
     end
 
