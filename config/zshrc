@@ -3,5 +3,21 @@ if ! typeset -f compdef >/dev/null; then
     compinit
 fi
 
-alias ll='ls -alh'
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza'
+    alias ll='eza -l --header --icons'
+    alias la='eza -la --header --icons'
+    alias tree='eza --tree'
+else
+    alias ll='ls -alh'
+fi
 alias gs='git status --short --branch'
+
+# rg | fzf | Neovim opener
+
+vf() {
+    local file
+    file=$(rg --files --hidden -g '!.git' |
+        fzf --preview 'bat --color=always {}') || return
+    nvim "$file"
+}
