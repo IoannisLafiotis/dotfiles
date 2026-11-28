@@ -18,6 +18,27 @@ The macOS Oh My Zsh setup uses `git`, `Zsh-autosuggestions`,
 Install and enable those plugins in your host shell setup as needed. The Neovim
 plugin specs and lockfile live under `config/nvim/`.
 
+### Pull host dotfiles into `~/.config`
+
+On a new Mac, clone the source and run the installer once.
+
+```sh
+git clone https://github.com/IoannisLafiotis/dotfiles.git "$HOME/.config/dotfiles-source" &&
+  bash "$HOME/.config/dotfiles-source/install.sh"
+```
+
+To pull new commits and apply them to your host configuration, run this from any directory.
+
+```sh
+git -C "$HOME/.config/dotfiles-source" pull --ff-only &&
+  bash "$HOME/.config/dotfiles-source/install.sh"
+```
+
+Edit shared files under `~/.config/dotfiles-source/config/`. The installer
+refreshes the shared Zsh file and, when Tmux is installed, the shared Tmux file
+under `~/.config/dotfiles/`. It links `~/.config/nvim` to the checkout if that
+path is unused. Keep credentials in your private shell setup.
+
 With the Dev Container CLI installed on the host, this optional Zsh function runs
 commands in the container for the current project root.
 
