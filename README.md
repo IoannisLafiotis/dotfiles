@@ -17,18 +17,18 @@ cd "$HOME/.config/dotfiles-source"
 The package lists include eza for directory listings, jq for JSON, bat for
 file previews, and the other shell and editor tools.
 
-On macOS, install the Xcode Command Line Tools for a C compiler, then use Homebrew.
+On macOS, install Homebrew and the Xcode Command Line Tools
+(`xcode-select --install`). On Fedora, the installer uses DNF and prompts for
+`sudo` as needed.
 
 ```sh
-xcode-select --install
-brew bundle install --no-upgrade --file=Brewfile
+bash install.sh --packages
 ```
 
-On Fedora, use DNF.
-
-```sh
-xargs sudo dnf install < packages.fedora
-```
+The installer reads [Brewfile](Brewfile) on macOS and
+[packages.fedora](packages.fedora) on Fedora. On other Linux distributions,
+install equivalent packages using your distribution's package manager, then
+run the same config and plugin steps below.
 
 See the [LazyVim prerequisites](https://www.lazyvim.org/) for the supported
 Neovim version and parser build requirements.
@@ -40,7 +40,7 @@ Install WezTerm separately if you use it. On macOS, run
 Apply the configs from the checkout.
 
 ```sh
-bash install.sh
+bash install.sh --zsh-plugins
 bash install.sh --wezterm
 ```
 
@@ -61,22 +61,30 @@ git -C "$HOME/.config/dotfiles-source" pull --ff-only &&
 
 ### Zsh
 
-The current Mac loads these through Oh My Zsh. The shared Zsh file provides
-aliases, completion initialization, and the `vf` file picker. To reproduce the
-Mac's shell setup, install [Oh My Zsh](https://ohmyz.sh/), add the desired
-plugins to its custom plugins directory using the upstream instructions,
-and enable them in the local `plugins=(...)` list. If using package-managed
-plugins, follow their sourcing instructions to load each plugin once.
-`zsh-autocomplete` needs to load before completion initialization.
+Run `bash install.sh --zsh-plugins` to clone Oh My Zsh, Powerlevel10k,
+and the plugins below from their upstream repositories and apply the shared
+configuration. Existing checkouts are reused. Use `bash install.sh` to
+refresh the shared config after pulling updates.
 
-| Component | How to install |
+| Component | Role |
 | --- | --- |
-| `git` plugin | Included with Oh My Zsh |
-| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Upstream or `brew install zsh-autosuggestions` |
-| [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) | Upstream, `brew install zsh-syntax-highlighting`, or `sudo dnf install zsh-syntax-highlighting` |
-| [fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | Upstream |
-| [zsh-autocomplete](https://github.com/marlonrichert/zsh-autocomplete) | Upstream or `brew install zsh-autocomplete` |
-| [Powerlevel10k](https://github.com/romkatv/powerlevel10k) (prompt theme) | Upstream Oh My Zsh installation |
+| [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) and its bundled `git` plugin | Shell framework and Git shortcuts |
+| [Powerlevel10k](https://github.com/romkatv/powerlevel10k) | Prompt theme. Run `p10k configure` to customize it |
+| [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Inline suggestions from history |
+| [zsh-autocomplete](https://github.com/marlonrichert/zsh-autocomplete) | Completion as you type |
+| [fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | Default syntax highlighter for fresh installs |
+| [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) | Alternate highlighter, also installed |
+| [autoenv](https://github.com/hyperupcall/autoenv) | Loads project environment settings on directory entry |
+
+When an existing `.zshrc` has already loaded Oh My Zsh, the shared config
+keeps that shell's plugin list and theme. The shared config enables autoenv
+when its checkout is present. On a fresh install, use
+`DOTFILES_ZSH_HIGHLIGHTER=zsh-syntax-highlighting` before the shared config
+source line to switch highlighters.
+
+Autoenv reads a project's `.env` as shell code and asks for authorization
+before running it. Review the file before authorizing it. Use project Dev
+Containers for language runtimes and version managers.
 
 ### Neovim
 
