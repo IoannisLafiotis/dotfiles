@@ -1,0 +1,15 @@
+bat
+curl
+eza
+fd-find
+fzf
+gcc
+git
+jq
+make
+neovim
+ripgrep
+tmux
+tree-sitter-cli
+unzip
+zsh
